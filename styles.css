@@ -285,15 +285,16 @@ textarea {
 
 .hero__watermark {
   position: absolute;
-  top: 16%;
+  top: 18%;
   left: 50%;
   translate: -50% 0;
-  width: min(100vw, 1100px);
+  width: 92%;
+  max-width: 520px;
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 11vw, 6.5rem);
-  line-height: 0.9;
+  font-size: clamp(1.4rem, 6.5vw, 3.2rem);
+  line-height: 0.95;
   letter-spacing: 0.04em;
   color: var(--maroon-wash);
   pointer-events: none;
@@ -301,7 +302,7 @@ textarea {
   text-transform: uppercase;
   text-align: center;
   z-index: 0;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .hero__role {
@@ -338,17 +339,17 @@ textarea {
   position: relative;
   z-index: 1;
   display: block;
-  margin: 0.35rem auto 1.75rem;
-  width: 100%;
-  max-width: 100%;
-  padding: 0 1rem;
+  margin: 0.5rem auto 1.5rem;
+  width: auto;
+  max-width: 88%;
+  padding: 0;
   box-sizing: border-box;
   font-family: var(--display);
   font-weight: 800;
-  /* Smaller size so full PRATHMESH always fits (Syne is very wide) */
-  font-size: clamp(1.65rem, 7.2vw, 3.25rem);
-  letter-spacing: 0.04em;
-  line-height: 1.05;
+  /* Intentionally smaller ? full PRATHMESH must sit inside the screen */
+  font-size: clamp(1.35rem, 6vw, 2.4rem);
+  letter-spacing: 0.06em;
+  line-height: 1.1;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: visible;
@@ -360,7 +361,8 @@ textarea {
 
 @media (min-width: 768px) {
   .hero__name {
-    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    max-width: 70%;
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
   }
 }
 
