@@ -337,24 +337,26 @@ textarea {
 .hero__name {
   position: relative;
   z-index: 1;
+  display: block;
   margin: 0.35rem auto 1.75rem;
   width: 100%;
-  max-width: min(100%, 1100px);
-  padding: 0 0.5rem;
+  max-width: 100%;
+  padding: 0 0.75rem;
   box-sizing: border-box;
   font-family: var(--display);
   font-weight: 800;
-  /* Fallback size; JS fitName() sizes it so the full word always fits */
-  font-size: clamp(2.4rem, 9vw, 6rem);
-  letter-spacing: 0.02em;
-  line-height: 0.95;
+  /* Keep full "PRATHMESH" visible on all screens (Syne is wide) */
+  font-size: min(3.75rem, calc((100vw - 2.5rem) / 8.6));
+  letter-spacing: 0.01em;
+  line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  overflow: visible;
+  overflow: hidden;
+  text-overflow: clip;
   text-align: center;
   transform-origin: center center;
-  will-change: transform, font-size;
-  animation: name-in 0.9s ease both;
+  will-change: transform;
+  animation: name-fade 0.8s ease both;
 }
 
 .hero .btn {
@@ -894,14 +896,12 @@ textarea {
   transform: none;
 }
 
-@keyframes name-in {
+@keyframes name-fade {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 

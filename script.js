@@ -36,17 +36,23 @@
   const fitHeroName = () => {
     if (!heroName || !hero) return;
 
-    // Reset so measurement is honest, then grow until the full name fits.
+    // Clear zoom/animation transforms before measuring width.
+    const prevTransform = heroName.style.transform;
+    heroName.style.transform = "none";
     heroName.style.fontSize = "";
-    const maxPx = Math.min(window.innerWidth * 0.12, 96);
-    const minPx = 28;
-    const available = Math.max(hero.clientWidth - 32, 200);
+
+    const available = Math.max(
+      Math.min(hero.clientWidth, window.innerWidth) - 28,
+      180
+    );
+    const maxPx = Math.min(window.innerWidth * 0.11, 72);
+    const minPx = 22;
 
     let low = minPx;
     let high = maxPx;
     let best = minPx;
 
-    for (let i = 0; i < 16; i += 1) {
+    for (let i = 0; i < 18; i += 1) {
       const mid = (low + high) / 2;
       heroName.style.fontSize = `${mid}px`;
       if (heroName.scrollWidth <= available) {
@@ -57,7 +63,9 @@
       }
     }
 
-    heroName.style.fontSize = `${Math.floor(best)}px`;
+    // Small safety shrink so wide display fonts never clip the last letters.
+    heroName.style.fontSize = `${Math.max(minPx, Math.floor(best * 0.96))}px`;
+    heroName.style.transform = prevTransform;
   };
 
   const updateHeroZoom = () => {
