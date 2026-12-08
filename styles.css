@@ -190,7 +190,7 @@ textarea {
 
 .btn--lg {
   padding: 0.95rem 1.9rem;
-  font-size: 1.05rem;
+  font-size: clamp(0.95rem, 2vw, 1.08rem);
 }
 
 .btn--ghost {
@@ -285,17 +285,16 @@ textarea {
 
 .hero__watermark {
   position: absolute;
-  top: 18%;
+  top: 14%;
   left: 50%;
   translate: -50% 0;
-  width: 92%;
-  max-width: 520px;
+  width: min(94vw, 900px);
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(1.4rem, 6.5vw, 3.2rem);
-  line-height: 0.95;
-  letter-spacing: 0.04em;
+  font-size: clamp(1.75rem, 8vw, 64px);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
   color: var(--maroon-wash);
   pointer-events: none;
   user-select: none;
@@ -308,12 +307,13 @@ textarea {
 .hero__role {
   position: relative;
   z-index: 1;
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  font-size: clamp(0.68rem, 2.2vw, 0.95rem);
   font-weight: 600;
   color: #ececec;
+  max-width: 92vw;
 }
 
 .hero__role::before,
@@ -341,15 +341,15 @@ textarea {
   display: block;
   margin: 0.5rem auto 1.5rem;
   width: auto;
-  max-width: 88%;
-  padding: 0;
+  max-width: min(94vw, 1100px);
+  padding: 0 0.5rem;
   box-sizing: border-box;
   font-family: var(--display);
   font-weight: 800;
-  /* Intentionally smaller ? full PRATHMESH must sit inside the screen */
-  font-size: clamp(1.35rem, 6vw, 2.4rem);
-  letter-spacing: 0.06em;
-  line-height: 1.1;
+  /* Responsive ? grows with screen, caps at 80px */
+  font-size: clamp(1.75rem, 9vw, 80px);
+  letter-spacing: 0.04em;
+  line-height: 1.05;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: visible;
@@ -357,13 +357,6 @@ textarea {
   transform-origin: center center;
   will-change: transform;
   animation: name-fade 0.8s ease both;
-}
-
-@media (min-width: 768px) {
-  .hero__name {
-    max-width: 70%;
-    font-size: clamp(2rem, 4.2vw, 3.5rem);
-  }
 }
 
 .hero .btn {
@@ -389,6 +382,7 @@ textarea {
   align-items: center;
   gap: 0.7rem;
   font-weight: 500;
+  font-size: clamp(0.88rem, 2.2vw, 1rem);
 }
 
 .hero__meta svg {
@@ -411,15 +405,15 @@ textarea {
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.78rem;
+  font-size: clamp(0.7rem, 1.8vw, 0.85rem);
   font-weight: 700;
 }
 
 .section__title {
   margin: 0 0 1rem;
   font-family: var(--display);
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  line-height: 1.1;
+  font-size: clamp(1.65rem, 4.5vw, 3.2rem);
+  line-height: 1.12;
   letter-spacing: -0.02em;
 }
 
@@ -427,6 +421,11 @@ textarea {
   margin: 0 0 2rem;
   color: var(--muted);
   max-width: 42rem;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.project h3 {
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
 }
 
 .about__grid {
@@ -437,7 +436,7 @@ textarea {
 
 .about__copy p {
   color: #d7d7d7;
-  font-size: 1.05rem;
+  font-size: clamp(0.98rem, 2.1vw, 1.08rem);
 }
 
 .about__points {

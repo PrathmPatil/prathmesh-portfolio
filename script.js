@@ -41,13 +41,13 @@
     heroName.style.transform = "none";
     heroName.style.fontSize = "";
 
-    // Leave generous side padding so glyphs are never clipped by hero overflow.
+    // Grow toward 80px when space allows; shrink on small screens so it never clips.
     const available = Math.max(
-      Math.min(hero.clientWidth, window.innerWidth) * 0.82,
-      140
+      Math.min(hero.clientWidth, window.innerWidth) * 0.92,
+      160
     );
-    const maxPx = Math.min(window.innerWidth * 0.065, 40);
-    const minPx = 18;
+    const maxPx = 80;
+    const minPx = 22;
 
     let low = minPx;
     let high = maxPx;
@@ -64,7 +64,7 @@
       }
     }
 
-    heroName.style.fontSize = `${Math.max(minPx, Math.floor(best * 0.9))}px`;
+    heroName.style.fontSize = `${Math.max(minPx, Math.floor(best))}px`;
     heroName.style.transform = prevTransform;
   };
 
