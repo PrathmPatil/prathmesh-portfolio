@@ -22,7 +22,7 @@
   <header class="site-header" id="top">
     <a class="brand" href="#top">PRATHMESH</a>
     <div class="header-actions">
-      <a class="btn btn--sm" href="#resume">Download</a>
+      <a class="btn btn--sm" href="assets/Prathmesh_Patil_Resume.pdf" download="Prathmesh_Patil_Resume.pdf">Download</a>
       <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
@@ -472,7 +472,7 @@
               application work — with focused resume versions for different roles.
             </p>
             <div class="resume__actions">
-              <a class="btn" href="mailto:prathmpatil2818@gmail.com?subject=Resume%20request%20—%20Prathmesh%20Patil">Request resume</a>
+              <a class="btn" href="assets/Prathmesh_Patil_Resume.pdf" download="Prathmesh_Patil_Resume.pdf">Download resume</a>
               <a class="btn btn--ghost" href="https://www.linkedin.com/in/prathmeshpatil2818" target="_blank" rel="noopener">View LinkedIn</a>
             </div>
           </div>
@@ -485,7 +485,10 @@
         <p class="eyebrow">Contact</p>
         <h2 class="section__title">Interested? Let’s talk</h2>
         <div class="contact__grid">
-          <form class="contact__form" id="contact-form">
+          <form class="contact__form" id="contact-form" action="https://formsubmit.co/ajax/prathmpatil2818@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Portfolio contact — Prathmesh Patil" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <label>
               <span>Full name</span>
               <input name="name" type="text" placeholder="Full name" required />
@@ -500,7 +503,7 @@
             </label>
             <label>
               <span>Message</span>
-              <textarea name="message" rows="5" placeholder="Message"></textarea>
+              <textarea name="message" rows="5" placeholder="Message" required></textarea>
             </label>
             <button class="btn btn--lg" type="submit">Send message</button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>

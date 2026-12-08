@@ -285,18 +285,23 @@ textarea {
 
 .hero__watermark {
   position: absolute;
-  inset: 18% 0 auto;
+  top: 16%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(100vw, 1100px);
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(2.8rem, 12vw, 7rem);
+  font-size: clamp(2.4rem, 11vw, 6.5rem);
   line-height: 0.9;
   letter-spacing: 0.04em;
   color: var(--maroon-wash);
   pointer-events: none;
   user-select: none;
   text-transform: uppercase;
+  text-align: center;
   z-index: 0;
+  overflow: visible;
 }
 
 .hero__role {
@@ -332,13 +337,22 @@ textarea {
 .hero__name {
   position: relative;
   z-index: 1;
-  margin: 0 0 1.75rem;
+  margin: 0.35rem 0 1.75rem;
+  width: 100vw;
+  max-width: none;
+  left: 50%;
+  translate: -50% 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(3.2rem, 14vw, 7.5rem);
+  font-size: clamp(4.8rem, 22vw, 9.5rem);
   letter-spacing: 0.02em;
-  line-height: 0.95;
+  line-height: 0.9;
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: visible;
+  text-align: center;
+  transform-origin: center center;
+  will-change: transform;
   animation: name-in 0.9s ease both;
 }
 
@@ -777,6 +791,19 @@ textarea {
   font-weight: 600;
 }
 
+.form-status.is-error {
+  color: #ff8f6b;
+}
+
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .contact__aside {
   background: var(--bg-panel);
   border: 1px solid var(--line);
@@ -990,7 +1017,8 @@ textarea {
   }
 
   .hero__zoom,
-  .hero__stage {
+  .hero__stage,
+  .hero__name {
     transform: none !important;
     opacity: 1 !important;
   }

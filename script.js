@@ -29,6 +29,7 @@
   const hero = document.querySelector(".hero");
   const heroZoom = document.querySelector(".hero__zoom");
   const heroStage = document.querySelector(".hero__stage");
+  const heroName = document.querySelector(".hero__name");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let heroRaf = 0;
 
@@ -40,18 +41,24 @@
     const total = Math.max(rect.height, 1);
     // 0 at top of banner, 1 as banner scrolls away
     const progress = Math.min(Math.max(-rect.top / total, 0), 1);
+    const eased = progress * progress * (3 - 2 * progress);
 
-    const zoomScale = 1 + progress * 0.42;
-    const contentScale = 1 + progress * 0.12;
-    const fade = 1 - progress * 0.85;
-    const lift = progress * -36;
+    const zoomScale = 1 + eased * 0.55;
+    const contentScale = 1 + eased * 0.08;
+    const nameScale = 1 + eased * 0.55;
+    const fade = 1 - eased * 0.9;
+    const lift = eased * -48;
 
     if (heroZoom) {
       heroZoom.style.transform = `scale(${zoomScale})`;
     }
     if (heroStage) {
-      heroStage.style.transform = `translateY(${lift}px) scale(${contentScale})`;
+      heroStage.style.transform = `translate3d(0, ${lift}px, 0) scale(${contentScale})`;
       heroStage.style.opacity = String(Math.max(fade, 0));
+    }
+    if (heroName) {
+      // Same overflow zoom on mobile + desktop — name bleeds past edges while scrolling
+      heroName.style.transform = `scale(${nameScale})`;
     }
   };
 
@@ -63,6 +70,7 @@
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("touchmove", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
   updateHeroZoom();
 
@@ -137,25 +145,37 @@
     revealTargets.forEach((el) => el.classList.add("is-visible"));
   }
 
-  form?.addEventListener("submit", (event) => {
+  form?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!status) return;
+
+    const submitBtn = form.querySelector('button[type="submit"]');
     const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const company = String(data.get("company") || "").trim();
-    const message = String(data.get("message") || "").trim();
 
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nCompany: ${company}\n\n${message}`
-    );
+    status.classList.remove("is-error");
+    status.textContent = "Sending…";
+    if (submitBtn) submitBtn.disabled = true;
 
-    if (status) {
-      status.textContent = "Opening your email client…";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+
+      if (!response.ok) {
+        throw new Error("Request failed");
+      }
+
+      status.textContent = "Message sent. I’ll get back to you soon.";
+      form.reset();
+    } catch (error) {
+      status.classList.add("is-error");
+      status.textContent =
+        "Couldn’t send right now. Email me at prathmpatil2818@gmail.com";
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
-
-    window.location.href = `mailto:prathmpatil2818@gmail.com?subject=${subject}&body=${body}`;
-    form.reset();
   });
 
   const escapeHtml = (value) =>
