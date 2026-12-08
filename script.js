@@ -198,33 +198,73 @@
     event.preventDefault();
     if (!status) return;
 
+    const config = window.CONTACT_CONFIG || {};
+    const toEmail = config.email || "prathmpatil2818@gmail.com";
+    const accessKey = String(config.web3formsAccessKey || "").trim();
     const submitBtn = form.querySelector('button[type="submit"]');
     const data = new FormData(form);
+
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const company = String(data.get("company") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    const openMailFallback = () => {
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nCompany: ${company}\n\n${message}`
+      );
+      status.classList.remove("is-error");
+      status.textContent = "Opening your email app to finish sending…";
+      window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
+    };
 
     status.classList.remove("is-error");
     status.textContent = "Sending…";
     if (submitBtn) submitBtn.disabled = true;
 
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
+    // Prefer Web3Forms when a free access key is configured.
+    if (accessKey) {
+      try {
+        const payload = {
+          access_key: accessKey,
+          subject: "Portfolio contact — Prathmesh Patil",
+          from_name: name,
+          name,
+          email,
+          company,
+          message,
+          botcheck: data.get("botcheck") ? true : false,
+        };
 
-      if (!response.ok) {
-        throw new Error("Request failed");
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === false) {
+          throw new Error(result.message || "Request failed");
+        }
+
+        status.textContent = "Message sent. I’ll get back to you soon.";
+        form.reset();
+        return;
+      } catch (error) {
+        openMailFallback();
+        return;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-
-      status.textContent = "Message sent. I’ll get back to you soon.";
-      form.reset();
-    } catch (error) {
-      status.classList.add("is-error");
-      status.textContent =
-        "Couldn’t send right now. Email me at prathmpatil2818@gmail.com";
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
     }
+
+    // No access key yet (or FormSubmit is down) — use email app so the inquiry isn't lost.
+    openMailFallback();
+    if (submitBtn) submitBtn.disabled = false;
   });
 
   const escapeHtml = (value) =>
