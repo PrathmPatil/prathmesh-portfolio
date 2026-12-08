@@ -33,6 +33,33 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let heroRaf = 0;
 
+  const fitHeroName = () => {
+    if (!heroName || !hero) return;
+
+    // Reset so measurement is honest, then grow until the full name fits.
+    heroName.style.fontSize = "";
+    const maxPx = Math.min(window.innerWidth * 0.12, 96);
+    const minPx = 28;
+    const available = Math.max(hero.clientWidth - 32, 200);
+
+    let low = minPx;
+    let high = maxPx;
+    let best = minPx;
+
+    for (let i = 0; i < 16; i += 1) {
+      const mid = (low + high) / 2;
+      heroName.style.fontSize = `${mid}px`;
+      if (heroName.scrollWidth <= available) {
+        best = mid;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+
+    heroName.style.fontSize = `${Math.floor(best)}px`;
+  };
+
   const updateHeroZoom = () => {
     heroRaf = 0;
     if (!hero || reduceMotion) return;
@@ -43,11 +70,11 @@
     const progress = Math.min(Math.max(-rect.top / total, 0), 1);
     const eased = progress * progress * (3 - 2 * progress);
 
-    const zoomScale = 1 + eased * 0.55;
-    const contentScale = 1 + eased * 0.08;
-    const nameScale = 1 + eased * 0.55;
+    const zoomScale = 1 + eased * 0.45;
+    const contentScale = 1 + eased * 0.06;
+    const nameScale = 1 + eased * 0.35;
     const fade = 1 - eased * 0.9;
-    const lift = eased * -48;
+    const lift = eased * -40;
 
     if (heroZoom) {
       heroZoom.style.transform = `scale(${zoomScale})`;
@@ -57,7 +84,7 @@
       heroStage.style.opacity = String(Math.max(fade, 0));
     }
     if (heroName) {
-      // Same overflow zoom on mobile + desktop — name bleeds past edges while scrolling
+      // Scroll zoom may overflow; at rest the full name stays visible via fitHeroName()
       heroName.style.transform = `scale(${nameScale})`;
     }
   };
@@ -69,10 +96,24 @@
     }
   };
 
+  const onResize = () => {
+    fitHeroName();
+    onScroll();
+  };
+
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("touchmove", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
-  updateHeroZoom();
+  window.addEventListener("resize", onResize, { passive: true });
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      fitHeroName();
+      updateHeroZoom();
+    });
+  } else {
+    fitHeroName();
+    updateHeroZoom();
+  }
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
