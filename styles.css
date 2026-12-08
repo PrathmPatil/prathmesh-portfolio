@@ -91,8 +91,10 @@ textarea {
 .brand {
   font-family: var(--display);
   font-weight: 800;
-  letter-spacing: 0.08em;
-  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  font-size: clamp(0.82rem, 2.8vw, 1.05rem);
+  white-space: nowrap;
+  text-transform: none;
 }
 
 .header-actions {
