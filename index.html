@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prathmesh Patil — Full Stack · React Native · Python · AI</title>
+  <meta name="description" content="Prathmesh Patil — Software Engineer. Full-stack, React Native, Python, and AI applications. Based in Pune, India." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <span class="top-bar__icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="2"/><path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <span>Welcome to my portfolio</span>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top">PRATHMESH</a>
+    <div class="header-actions">
+      <a class="btn btn--sm" href="#resume">Download</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero__zoom" aria-hidden="true">
+        <div class="hero__glow hero__glow--a"></div>
+        <div class="hero__glow hero__glow--b"></div>
+        <div class="hero__grid"></div>
+      </div>
+      <div class="hero__stage">
+        <p class="hero__watermark" aria-hidden="true">WELCOME TO MY PORTFOLIO</p>
+        <p class="hero__role">Full Stack · React Native · Python · AI</p>
+        <h1 class="hero__name">PRATHMESH</h1>
+        <a class="btn btn--lg" href="#about">Let's begin</a>
+        <div class="hero__meta">
+          <p>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Open to full-time roles
+          </p>
+          <p>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+            Pune, India
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section__inner">
+        <p class="eyebrow">About</p>
+        <h2 class="section__title">I build products people actually use.</h2>
+        <div class="about__grid">
+          <div class="about__copy">
+            <p>
+              Hi, I’m <strong>Prathmesh Patil</strong> — Associate Developer at
+              <strong>Netscribes</strong> with <strong>3+ years</strong> shipping
+              enterprise web apps, full-stack features, and AI-enabled products.
+              I work across <strong>React.js / Next.js</strong>,
+              <strong>React Native</strong>, <strong>Python</strong>, Node.js,
+              and AI API workflows.
+            </p>
+            <p>
+              Outside day-to-day delivery I’ve built multi-tenant operating systems,
+              pharmacy / mobile apps, Vedic AI systems, beat-synced reel tooling,
+              and published <strong>secure-core-js</strong> on npm — always with a
+              bias toward clear architecture and production readiness.
+            </p>
+            <ul class="about__points">
+              <li>Frontend &amp; Mobile — React, Next.js, React Native, Tailwind</li>
+              <li>Python &amp; Backend — Node, Express, FastAPI, REST, automation</li>
+              <li>AI Applications — AI APIs, prompt workflows, visual pipelines</li>
+              <li>Delivery — Azure, AWS, Docker, CI/CD, Agile, Jira</li>
+            </ul>
+          </div>
+          <aside class="about__panel">
+            <h3>Highlights</h3>
+            <ul>
+              <li><a href="https://tataengage.com/" target="_blank" rel="noopener">Tata Engage</a> — live enterprise volunteering platform</li>
+              <li><a href="https://thinkvisual.ai/" target="_blank" rel="noopener">ThinkVisual.ai</a> — AI visual content automation</li>
+              <li>Patent — Innovative Farming Cycle Solution for Small-Scale Farmers</li>
+              <li>~60% less manual effort on workflow automation systems</li>
+            </ul>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/prathmeshpatil2818" target="_blank" rel="noopener">LinkedIn profile</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="section__inner">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section__title">Products, platforms &amp; systems</h2>
+        <p class="section__lead">Click any project to open its architecture — layers, data flow, and engineering decisions.</p>
+
+        <div class="filter" role="tablist" aria-label="Project filters">
+          <button class="filter__btn is-active" type="button" data-filter="all">All</button>
+          <button class="filter__btn" type="button" data-filter="live">Live products</button>
+          <button class="filter__btn" type="button" data-filter="platform">Platforms</button>
+          <button class="filter__btn" type="button" data-filter="ai">AI</button>
+          <button class="filter__btn" type="button" data-filter="lib">Libraries</button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project" data-tags="live" data-project="tata-engage" tabindex="0" role="button" aria-label="Open Tata Engage architecture">
+            <div class="project__top">
+              <span class="tag">Live</span>
+              <span class="tag tag--muted">MERN</span>
+            </div>
+            <h3>Tata Engage</h3>
+            <p>Enterprise volunteering platform — UI + REST APIs + MongoDB workflows for discovery, registration, and programmes.</p>
+            <p class="project__stack">MongoDB · Express · React · Node · REST</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="live ai" data-project="thinkvisual" tabindex="0" role="button" aria-label="Open ThinkVisual architecture">
+            <div class="project__top">
+              <span class="tag">Live</span>
+              <span class="tag tag--muted">AI</span>
+            </div>
+            <h3>ThinkVisual.ai</h3>
+            <p>AI media jobs: upload → async processing → status tracking → result visualization on Next.js + Node + AWS.</p>
+            <p class="project__stack">React · Next.js · Node · MySQL · AWS</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="live" data-project="avetta" tabindex="0" role="button" aria-label="Open Avetta architecture">
+            <div class="project__top">
+              <span class="tag">Enterprise</span>
+              <span class="tag tag--muted">Automation</span>
+            </div>
+            <h3>Avetta Workflow Intelligence</h3>
+            <p>API normalization + rules engine + monitoring dashboards that cut manual effort ~60%.</p>
+            <p class="project__stack">React · APIs · Dashboards · Rules engine</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="live" data-project="3d-product" tabindex="0" role="button" aria-label="Open 3D product architecture">
+            <div class="project__top">
+              <span class="tag">Frontend</span>
+              <span class="tag tag--muted">3D</span>
+            </div>
+            <h3>Interactive 3D Product Experience</h3>
+            <p>React-orchestrated Three.js scenes with GSAP timelines for product storytelling.</p>
+            <p class="project__stack">React · GSAP · Three.js</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="platform" data-project="society-os" tabindex="0" role="button" aria-label="Open Society OS architecture">
+            <div class="project__top">
+              <span class="tag">Platform</span>
+              <span class="tag tag--muted">SaaS</span>
+            </div>
+            <h3>Society OS</h3>
+            <p>Multi-tenant OS with shared tenancy/RBAC core and phased domain modules + realtime.</p>
+            <p class="project__stack">Node · React · MongoDB · Socket · RBAC</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="platform" data-project="gram-panchayat" tabindex="0" role="button" aria-label="Open Gram Panchayat architecture">
+            <div class="project__top">
+              <span class="tag">Platform</span>
+              <span class="tag tag--muted">GovTech</span>
+            </div>
+            <h3>Smart Digital Gram Panchayat</h3>
+            <p>Village OS with role portals, grievance workflows, Socket IoT feeds, and secure-core-js.</p>
+            <p class="project__stack">MERN · Socket.io · secure-core-js</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="platform" data-project="simply-sundar" tabindex="0" role="button" aria-label="Open Simply Sundar architecture">
+            <div class="project__top">
+              <span class="tag">Platform</span>
+              <span class="tag tag--muted">Commerce</span>
+            </div>
+            <h3>Simply Sundar OS</h3>
+            <p>Brand OS: PLM → inventory → D2C/B2B channels → OMS on a shared API.</p>
+            <p class="project__stack">MERN · Studio · Shop · Wholesale</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="platform" data-project="universal-auth" tabindex="0" role="button" aria-label="Open Universal Auth architecture">
+            <div class="project__top">
+              <span class="tag">Platform</span>
+              <span class="tag tag--muted">Auth</span>
+            </div>
+            <h3>Universal Auth</h3>
+            <p>Shared identity + per-app access grants, OTP, rotating refresh tokens, audit log.</p>
+            <p class="project__stack">Node · JWT · OTP · Audit</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="platform" data-project="medicare" tabindex="0" role="button" aria-label="Open MediCare architecture">
+            <div class="project__top">
+              <span class="tag">Mobile</span>
+              <span class="tag tag--muted">React Native</span>
+            </div>
+            <h3>MediCare / Medical Store Manager</h3>
+            <p>Offline-first POS + batch inventory on SQLite with admin/shop/delivery RBAC portals.</p>
+            <p class="project__stack">React Native · Expo · SQLite · RBAC</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="platform" data-project="giftos" tabindex="0" role="button" aria-label="Open GiftOS architecture">
+            <div class="project__top">
+              <span class="tag">Commerce</span>
+              <span class="tag tag--muted">NestJS</span>
+            </div>
+            <h3>GiftOS / Global Gift Commerce</h3>
+            <p>NestJS API + Next storefront with Smart Gift Finder and Mongo/dummy-data fallback.</p>
+            <p class="project__stack">NestJS · Next.js · MongoDB</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="ai" data-project="astrosutra" tabindex="0" role="button" aria-label="Open AstroSutra architecture">
+            <div class="project__top">
+              <span class="tag">AI</span>
+              <span class="tag tag--muted">Explainable</span>
+            </div>
+            <h3>AstroSutra AI / AstroOS</h3>
+            <p>Astronomy → rules → evidence → constrained AI explanation — never invents predictions.</p>
+            <p class="project__stack">FastAPI · Rules YAML · Explainable AI</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="ai" data-project="reel-ai" tabindex="0" role="button" aria-label="Open Reel AI architecture">
+            <div class="project__top">
+              <span class="tag">AI</span>
+              <span class="tag tag--muted">Workers</span>
+            </div>
+            <h3>Reel AI</h3>
+            <p>Beat analysis + timeline editor + Redis workers + FFmpeg export pipeline.</p>
+            <p class="project__stack">Node · Postgres · Redis · FFmpeg · Python</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="ai" data-project="ai-stylist" tabindex="0" role="button" aria-label="Open AI Stylist architecture">
+            <div class="project__top">
+              <span class="tag">AI</span>
+              <span class="tag tag--muted">Vision</span>
+            </div>
+            <h3>AI Personal Stylist</h3>
+            <p>Next + Nest + FastAPI vision monorepo: wardrobe attributes → ranked outfits.</p>
+            <p class="project__stack">Next.js · NestJS · FastAPI · MongoDB</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="ai" data-project="job-assistant" tabindex="0" role="button" aria-label="Open Job Assistant architecture">
+            <div class="project__top">
+              <span class="tag">AI</span>
+              <span class="tag tag--muted">Automation</span>
+            </div>
+            <h3>Personal Job Assistant</h3>
+            <p>Score jobs → Easy Apply / ATS adapters with caps, pause switch, and Playwright.</p>
+            <p class="project__stack">Python · FastAPI · Playwright · APScheduler</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="ai" data-project="stock-analytics" tabindex="0" role="button" aria-label="Open Stock Analytics architecture">
+            <div class="project__top">
+              <span class="tag">Data</span>
+              <span class="tag tag--muted">Python</span>
+            </div>
+            <h3>Stock Market Analytics</h3>
+            <p>FastAPI ingestion → transform → analytics endpoints on MySQL.</p>
+            <p class="project__stack">Python · FastAPI · MySQL</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="lib" data-project="secure-core-js" tabindex="0" role="button" aria-label="Open secure-core-js architecture">
+            <div class="project__top">
+              <span class="tag">Library</span>
+              <span class="tag tag--muted">npm</span>
+            </div>
+            <h3>secure-core-js</h3>
+            <p>Published fail-closed security utilities + Express/Next middleware on npm.</p>
+            <p class="project__stack">TypeScript · npm · CSRF · RBAC · AES</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="lib" data-project="nityabhakti" tabindex="0" role="button" aria-label="Open NityaBhakti architecture">
+            <div class="project__top">
+              <span class="tag">Content</span>
+              <span class="tag tag--muted">Static</span>
+            </div>
+            <h3>NityaBhakti</h3>
+            <p>Static Next export with SEO, bilingual content, and post-build link checks.</p>
+            <p class="project__stack">Next.js · Cloudflare Pages</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="live platform" data-project="vaidik" tabindex="0" role="button" aria-label="Open SCT Vaidik architecture">
+            <div class="project__top">
+              <span class="tag">Brand</span>
+              <span class="tag tag--muted">Agriculture</span>
+            </div>
+            <h3>SCT Vaidik</h3>
+            <p>Bilingual agriculture platform with optional Gemini assistant + rule fallback.</p>
+            <p class="project__stack">Next.js · Tailwind · Gemini assistant</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+
+          <article class="project" data-tags="platform" data-project="kamal" tabindex="0" role="button" aria-label="Open Kamal Industries architecture">
+            <div class="project__top">
+              <span class="tag">ERP</span>
+              <span class="tag tag--muted">Industry</span>
+            </div>
+            <h3>Kamal Industries</h3>
+            <p>Role-based order flows with documented ERP expansion architecture.</p>
+            <p class="project__stack">Next.js · Role APIs · ERP plan</p>
+            <span class="project__link">View architecture →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="section__inner">
+        <p class="eyebrow">Skills &amp; achievements</p>
+        <h2 class="section__title">Numbers that tell the story</h2>
+
+        <div class="stats">
+          <div class="stat">
+            <p class="stat__label">Projects</p>
+            <p class="stat__value" data-count="18">0</p>
+          </div>
+          <div class="stat">
+            <p class="stat__label">Years experience</p>
+            <p class="stat__value" data-count="3.8" data-decimals="1">0</p>
+          </div>
+          <div class="stat">
+            <p class="stat__label">Live products</p>
+            <p class="stat__value" data-count="4">0</p>
+          </div>
+          <div class="stat">
+            <p class="stat__label">Manual effort cut</p>
+            <p class="stat__value" data-count="60" data-suffix="%">0</p>
+          </div>
+        </div>
+
+        <div class="skill-board">
+          <div class="skill-cell">
+            <p class="skill-cell__label">Languages</p>
+            <h3>JavaScript, TypeScript, Python, C / C++</h3>
+            <p class="skill-cell__note">#shipping_not_slides</p>
+          </div>
+          <div class="skill-cell">
+            <p class="skill-cell__label">Frontend &amp; Mobile</p>
+            <h3>React.js, Next.js, React Native, Tailwind</h3>
+            <p class="skill-cell__note">Responsive · Expo · Performance</p>
+          </div>
+          <div class="skill-cell">
+            <p class="skill-cell__label">Python &amp; Backend</p>
+            <h3>Python, FastAPI, Node.js, Express, REST</h3>
+            <p class="skill-cell__note">pandas · Selenium · Automation</p>
+          </div>
+          <div class="skill-cell">
+            <p class="skill-cell__label">Data</p>
+            <h3>MongoDB, MySQL, SQLite, schema design</h3>
+            <p class="skill-cell__note">CRUD · Optimization</p>
+          </div>
+          <div class="skill-cell">
+            <p class="skill-cell__label">Cloud &amp; delivery</p>
+            <h3>Azure, AWS EC2/S3, Docker, GitLab CI/CD</h3>
+            <p class="skill-cell__note">Agile · Jira · Production support</p>
+          </div>
+          <div class="skill-cell">
+            <p class="skill-cell__label">AI</p>
+            <h3>AI APIs, prompt engineering, agent workflows</h3>
+            <p class="skill-cell__note">#ai_that_ships</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resume" id="resume">
+      <div class="section__inner">
+        <p class="eyebrow">Resume</p>
+        <h2 class="section__title">Experience &amp; education</h2>
+
+        <div class="resume__layout">
+          <div>
+            <h3 class="resume__heading">Summary</h3>
+            <p>
+              Software engineer focused on full-stack development, React Native mobile
+              apps, Python tooling, and AI applications. Currently building enterprise
+              web products at Netscribes while shipping platforms, AI workflows, and
+              open-source security utilities independently.
+            </p>
+            <ul class="resume__contact">
+              <li>Pune, Maharashtra, India</li>
+              <li><a href="mailto:prathmpatil2818@gmail.com">prathmpatil2818@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/prathmeshpatil2818" target="_blank" rel="noopener">linkedin.com/in/prathmeshpatil2818</a></li>
+            </ul>
+
+            <h3 class="resume__heading">Experience</h3>
+            <ol class="timeline">
+              <li>
+                <div class="timeline__meta">
+                  <h4>Associate Developer</h4>
+                  <span>Sep 2023 – Present</span>
+                </div>
+                <p class="timeline__org">Netscribes Data &amp; Insights Pvt. Ltd., Mumbai</p>
+                <ul>
+                  <li>Designed and maintained scalable React / Next.js / Node applications</li>
+                  <li>Built REST APIs, reusable UI systems, MySQL &amp; MongoDB data flows</li>
+                  <li>Delivered workflow automation that reduced processing time and manual effort</li>
+                  <li>Owned auth/RBAC, debugging, deployment, and Agile delivery with Jira</li>
+                </ul>
+              </li>
+              <li>
+                <div class="timeline__meta">
+                  <h4>Full Stack Developer Intern</h4>
+                  <span>Oct 2022 – Aug 2023</span>
+                </div>
+                <p class="timeline__org">BridgeLabz Solutions LLP, Mumbai</p>
+                <ul>
+                  <li>Shipped Java and JS full-stack features on production training projects</li>
+                  <li>Built responsive React UIs and Node/Express REST services</li>
+                  <li>Modeled MySQL schemas and integrated third-party APIs</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="resume__heading">Education</h3>
+            <ol class="timeline">
+              <li>
+                <div class="timeline__meta">
+                  <h4>B.Tech — Electrical Engineering</h4>
+                  <span>2018 – 2022</span>
+                </div>
+                <p class="timeline__org">PVPIT, Sangli</p>
+              </li>
+            </ol>
+
+            <h3 class="resume__heading">Certifications</h3>
+            <ol class="timeline">
+              <li>
+                <div class="timeline__meta">
+                  <h4>Data Structures &amp; Algorithms</h4>
+                </div>
+                <p class="timeline__org">HeyCoach</p>
+              </li>
+              <li>
+                <div class="timeline__meta">
+                  <h4>Full Stack Web Development Program</h4>
+                </div>
+                <p class="timeline__org">BridgeLabz Solutions LLP</p>
+              </li>
+            </ol>
+
+            <h3 class="resume__heading">Tracks</h3>
+            <p class="resume__note">
+              Skills span React / Next.js, React Native, Python, Node.js, and AI
+              application work — with focused resume versions for different roles.
+            </p>
+            <div class="resume__actions">
+              <a class="btn" href="mailto:prathmpatil2818@gmail.com?subject=Resume%20request%20—%20Prathmesh%20Patil">Request resume</a>
+              <a class="btn btn--ghost" href="https://www.linkedin.com/in/prathmeshpatil2818" target="_blank" rel="noopener">View LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section__inner">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section__title">Interested? Let’s talk</h2>
+        <div class="contact__grid">
+          <form class="contact__form" id="contact-form">
+            <label>
+              <span>Full name</span>
+              <input name="name" type="text" placeholder="Full name" required />
+            </label>
+            <label>
+              <span>Email address</span>
+              <input name="email" type="email" placeholder="Email address" required />
+            </label>
+            <label>
+              <span>Company</span>
+              <input name="company" type="text" placeholder="Company" />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="5" placeholder="Message"></textarea>
+            </label>
+            <button class="btn btn--lg" type="submit">Send message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <aside class="contact__aside">
+            <h3>Have a question?</h3>
+            <p><a href="mailto:prathmpatil2818@gmail.com">prathmpatil2818@gmail.com</a></p>
+            <h3>Location</h3>
+            <p>Pune, Maharashtra, India<br />Open to remote / hybrid; onsite in Pune</p>
+            <h3>Links</h3>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/prathmeshpatil2818" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://tataengage.com/" target="_blank" rel="noopener">Tata Engage</a></li>
+              <li><a href="https://thinkvisual.ai/" target="_blank" rel="noopener">ThinkVisual.ai</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section__inner footer__inner">
+      <div>
+        <h2>Prathmesh</h2>
+        <p>Full Stack · React Native · Python · AI</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer__copy">© <span id="year"></span> Prathmesh Patil</p>
+    </div>
+  </footer>
+
+  <div class="arch-modal" id="arch-modal" hidden>
+    <div class="arch-modal__backdrop" data-close-modal></div>
+    <div class="arch-modal__panel" role="dialog" aria-modal="true" aria-labelledby="arch-title">
+      <button class="arch-modal__close" type="button" aria-label="Close architecture" data-close-modal>&times;</button>
+      <div class="arch-modal__scroll" id="arch-content"></div>
+    </div>
+  </div>
+
+  <script src="projects-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
