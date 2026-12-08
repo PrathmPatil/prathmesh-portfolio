@@ -341,22 +341,27 @@ textarea {
   margin: 0.35rem auto 1.75rem;
   width: 100%;
   max-width: 100%;
-  padding: 0 0.75rem;
+  padding: 0 1rem;
   box-sizing: border-box;
   font-family: var(--display);
   font-weight: 800;
-  /* Keep full "PRATHMESH" visible on all screens (Syne is wide) */
-  font-size: min(3.75rem, calc((100vw - 2.5rem) / 8.6));
-  letter-spacing: 0.01em;
-  line-height: 1;
+  /* Smaller size so full PRATHMESH always fits (Syne is very wide) */
+  font-size: clamp(1.65rem, 7.2vw, 3.25rem);
+  letter-spacing: 0.04em;
+  line-height: 1.05;
   text-transform: uppercase;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
+  overflow: visible;
   text-align: center;
   transform-origin: center center;
   will-change: transform;
   animation: name-fade 0.8s ease both;
+}
+
+@media (min-width: 768px) {
+  .hero__name {
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  }
 }
 
 .hero .btn {

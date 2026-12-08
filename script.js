@@ -36,17 +36,17 @@
   const fitHeroName = () => {
     if (!heroName || !hero) return;
 
-    // Clear zoom/animation transforms before measuring width.
+    // Clear zoom before measuring; keep name clearly smaller than the viewport.
     const prevTransform = heroName.style.transform;
     heroName.style.transform = "none";
     heroName.style.fontSize = "";
 
     const available = Math.max(
-      Math.min(hero.clientWidth, window.innerWidth) - 28,
-      180
+      Math.min(hero.clientWidth, window.innerWidth) - 40,
+      160
     );
-    const maxPx = Math.min(window.innerWidth * 0.11, 72);
-    const minPx = 22;
+    const maxPx = Math.min(window.innerWidth * 0.08, 52);
+    const minPx = 20;
 
     let low = minPx;
     let high = maxPx;
@@ -63,8 +63,7 @@
       }
     }
 
-    // Small safety shrink so wide display fonts never clip the last letters.
-    heroName.style.fontSize = `${Math.max(minPx, Math.floor(best * 0.96))}px`;
+    heroName.style.fontSize = `${Math.max(minPx, Math.floor(best * 0.92))}px`;
     heroName.style.transform = prevTransform;
   };
 
@@ -80,7 +79,7 @@
 
     const zoomScale = 1 + eased * 0.45;
     const contentScale = 1 + eased * 0.06;
-    const nameScale = 1 + eased * 0.35;
+    const nameScale = 1 + eased * 0.18;
     const fade = 1 - eased * 0.9;
     const lift = eased * -40;
 
