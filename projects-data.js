@@ -1,4 +1,37 @@
 window.PROJECTS = {
+  "cummins-india": {
+    title: "Cummins India",
+    subtitle: "Current enterprise project delivery",
+    tags: ["Current", "Enterprise", "Full-Stack"],
+    overview:
+      "Contributing to Cummins India project work through Netscribes — delivering enterprise web features, integrations, and production support in an Agile delivery model.",
+    architecture: [
+      "Enterprise web client (React / Next.js)",
+      "API / integration layer (Node / REST)",
+      "Business workflows & data services",
+      "Cloud hosting / CI delivery pipeline",
+    ],
+    flow: [
+      "Requirements and tickets prioritized in Agile / Jira",
+      "UI features implemented in React / Next.js",
+      "REST APIs and integrations connect frontends to business services",
+      "Changes tested, reviewed, and released to production environments",
+      "Production issues triaged with debugging and support ownership",
+    ],
+    engineering: [
+      "Delivering full-stack features for Cummins India project surfaces.",
+      "Building and integrating REST APIs with enterprise workflows.",
+      "Maintaining reusable UI components and responsive interfaces.",
+      "Supporting debugging, deployment, and production readiness with Jira-based Agile delivery.",
+    ],
+    stack: ["React.js", "Next.js", "Node.js", "REST APIs", "MySQL / MongoDB", "Azure / AWS", "Jira", "Git"],
+    decisions: [
+      "Keep delivery modular so enterprise workflows can ship incrementally.",
+      "Align UI and API contracts early to reduce integration rework.",
+      "Use Agile ceremonies and Jira tracking for predictable release cadence.",
+    ],
+  },
+
   "tata-engage": {
     title: "Tata Engage",
     subtitle: "Enterprise volunteering & social-impact platform",
